@@ -16,7 +16,7 @@ TeePee via son URL de publication GitHub Pages.
 | `pepiniere.html` | Pépinière · Omexom TeePee, page d'administration du suivi de la pépinière pour les RH du pôle. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/pepiniere.html |
 | `ia.html` | Assistant IA · Omexom TeePee, l'agent Copilot Studio dans un cadre de conversation plein écran | https://omxbv.github.io/DashboardTeepee/ia.html |
 | `base-vie.html` | Calculateur base vie · Omexom RE Solar, dimensionne la base vie d'un chantier selon SM 08.5 et SM 15_A. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/base-vie.html |
-| `st-en.html` | Subcontractor portal · Omexom International, home page des sous-traitants OSI | https://omxbv.github.io/DashboardTeepee/st-en.html |
+| `st-en.html` | Subcontractor space · Omexom, home page des sous-traitants OSI, en quatre langues (EN, FR, BG, PT), pensée pour le téléphone | https://omxbv.github.io/DashboardTeepee/st-en.html |
 | `st.html` | Version française, base de la future home page des sous-traitants ORES. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/st.html |
 
 ## Organisation du dépôt

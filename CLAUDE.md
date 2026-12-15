@@ -53,7 +53,8 @@ pas dans le dépôt, il est à redemander à Bastou.
 
 - Aucun build, aucune dépendance : chaque page s'ouvre directement dans un navigateur.
 - Les liens vers TeePee portent `target="_parent"`, les pages étant affichées dans une
-  iframe de l'intranet.
+  iframe de l'intranet. Exception voulue : `st-en.html` porte `target="_top"`, demandé à
+  sa refonte du 2026-12-15. Dans TeePee les deux reviennent au même.
 - Le dépôt est **public**. Avant d'ajouter une donnée d'exploitation, se demander si
   elle peut être lue par quelqu'un d'extérieur au groupe.
 - Les polices Vinci Sans sont propriété VINCI, présentes pour le seul rendu de ces

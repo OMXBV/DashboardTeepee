@@ -42,6 +42,12 @@ définie dans TeePee : `default_CRMOpportunite` contre `CRMOpportuniteEnCours`. 
 obtenir un lien filtré, il faut donc créer la vue côté TeePee puis pointer sur son
 nom. C'est du paramétrage TeePee, pas du HTML.
 
+**Le filtre suit l'entrée de menu, pas l'URL.** Précisé le 2026-12-15 sur le menu
+External user (`1428C838`) : TeePee applique la mise en forme de l'entrée de menu, pas
+celle du dernier segment. C'est le couple menu + identifiant d'entrée qui porte le
+filtre, ici le filtre par entreprise du sous-traitant. Le même formulaire ouvert par un
+autre menu ne l'a pas.
+
 **Le raccourci de saisie fonctionne.** Vérifié le 2026-09-27 : ouvrir la route sans
 `?context=` ouvre bien une saisie vierge, TeePee génère le contexte lui-même. Un lien
 de création directe est donc constructible pour n'importe quel formulaire, en reprenant
@@ -90,7 +96,7 @@ fichier, et l'historique en bas.
 | Material & Equipment | `C602A3FD` | en | https://safeplace.teepee.fr/#/category/C602A3FD |
 | Management System | `18F7F9BA` | en | https://safeplace.teepee.fr/#/category/18F7F9BA |
 | Installation | `5C12180C` | en | https://safeplace.teepee.fr/#/category/5C12180C |
-| Suivi ST, menu des sous-traitants | `1428C838` | st-en | https://safeplace.teepee.fr/#/category/1428C838 |
+| External user (ex « Suivi ST »), menu des sous-traitants. Bouton d'en-tête retiré de st-en le 2026-12-15 | `1428C838` | aucune | https://safeplace.teepee.fr/#/category/1428C838 |
 
 ## Tableaux de bord Power BI
 
@@ -125,7 +131,7 @@ fichier, et l'historique en bas.
 | Libellé | Identifiants | Pages | URL |
 |---|---|---|---|
 | View all projects | `DDCDAF73` / `7ADDAB11` | en, ce | https://safeplace.teepee.fr/#/category/DDCDAF73/7ADDAB11/dataList/Projets/default_Projets |
-| My projects, vue `ProjetsOSI`, à filtrer côté TeePee pour que chaque sous-traitant ne voie que son projet | `DDCDAF73` / `7ADDAB11` | st-en | https://safeplace.teepee.fr/#/category/DDCDAF73/7ADDAB11/dataList/Projets/ProjetsOSI |
+| My projects, vue `ProjetsOSI`, remplacé sur st-en le 2026-12-15 par Projects du menu External user | `DDCDAF73` / `7ADDAB11` | aucune | https://safeplace.teepee.fr/#/category/DDCDAF73/7ADDAB11/dataList/Projets/ProjetsOSI |
 | ThreeCastle | `DDCDAF73` / `7ADDAB11` | en, st, ce | https://safeplace.teepee.fr/#/viewData/DDCDAF73/7ADDAB11/Projets/ENWEBV3/98EE3433-FBE0-44E2-B1CA-39A70FC34B79 |
 | Ballinknockane | `DDCDAF73` / `7ADDAB11` | en, ce | https://safeplace.teepee.fr/#/viewData/DDCDAF73/7ADDAB11/Projets/ENWEBV3/00F71013-6615-4195-A339-B004991B3CB7 |
 | Garr | `DDCDAF73` / `7ADDAB11` | en, st, ce | https://safeplace.teepee.fr/#/viewData/DDCDAF73/7ADDAB11/Projets/ENWEBV3/4F9DBAFD-E998-4801-8C86-EC361E5F5006 |
@@ -179,14 +185,29 @@ Menu `67103350`. Listes relevées par Bastou le 2026-10-02.
 | Évaluation prestataire, formulaire `HA023` | `67103350` / `B7DA7935` | achats | https://safeplace.teepee.fr/#/category/67103350/B7DA7935/dataList/HA023/default_HA023 |
 | Panel d'entreprise | `67103350` / `321BF513` | achats | https://safeplace.teepee.fr/#/category/67103350/321BF513/dataList/TEEPEE_Entreprise/default_TEEPEE_Entreprise |
 
-## Suivi ST · sous-traitants
+## External user · sous-traitants
 
-Menu `1428C838`, celui que l'export nommait « Suivi ST ». Relevé par Bastou le 2026-09-29.
+Menu `1428C838`, nommé « Suivi ST » dans l'export des droits et « External user » dans
+TeePee. Il porte toute la page `st-en.html` depuis sa refonte du 2026-12-15, liens
+fournis avec la demande de refonte.
+
+**Chaque lien de `st-en` passe par ce menu.** C'est lui qui filtre les listes sur
+l'entreprise du sous-traitant connecté. Le même formulaire ouvert par un autre menu
+(`18F7F9BA`, `2B2D892F`, `DDCDAF73`) n'a pas ce filtre.
 
 | Libellé | Identifiants | Pages | URL |
 |---|---|---|---|
-| Worker profiles, liste des profils ST, aussi en accès rapide « My profiles » | `1428C838` / `C3224BB5` | st-en | https://safeplace.teepee.fr/#/category/1428C838/C3224BB5/dataList/INProfilST/default_INProfilST |
-| All documents, liste des documents ST, aussi en accès rapide « My documents » | `1428C838` / `C8E72E17` | st-en | https://safeplace.teepee.fr/#/category/1428C838/C8E72E17/dataList/INDocumentST/default_INDocumentST |
+| Workers, formulaire `INProfilST` | `1428C838` / `C3224BB5` | st-en | https://safeplace.teepee.fr/#/category/1428C838/C3224BB5/dataList/INProfilST/FiltreSTMonEntreprise |
+| Documents, formulaire `INDocumentST` | `1428C838` / `C8E72E17` | st-en | https://safeplace.teepee.fr/#/category/1428C838/C8E72E17/dataList/INDocumentST/FiltreSTMonEntreprise |
+| Site inductions, formulaire `SMSafetyInductionPublicForms` | `1428C838` / `374BE063` | st-en | https://safeplace.teepee.fr/#/category/1428C838/374BE063/dataList/SMSafetyInductionPublicForms/FiltreSTMonEntreprise |
+| Induction quiz, formulaire `SMOnlinePreInductionQuizTeepee` | `1428C838` / `DE279977` | st-en | https://safeplace.teepee.fr/#/category/1428C838/DE279977/dataList/SMOnlinePreInductionQuizTeepee/FiltreSTMonEntreprise |
+| HSE observations, formulaire `SMObservationsHSE` | `1428C838` / `B9A4DEF7` | st-en | https://safeplace.teepee.fr/#/category/1428C838/B9A4DEF7/dataList/SMObservationsHSE/FiltreSTMonEntreprise |
+| Pick-up permits, formulaire `LOG30PickUpPermits` | `1428C838` / `D14D92A3` | st-en | https://safeplace.teepee.fr/#/category/1428C838/D14D92A3/dataList/LOG30PickUpPermits/FiltreSTMonEntreprise |
+| Projects, formulaire `Projets`, vue `ProjetsOSI` | `1428C838` / `A8EE42A9` | st-en | https://safeplace.teepee.fr/#/category/1428C838/A8EE42A9/dataList/Projets/ProjetsOSI |
+| Worker profiles, ancienne vue sans filtre, remplacée le 2026-12-15 | `1428C838` / `C3224BB5` | aucune | https://safeplace.teepee.fr/#/category/1428C838/C3224BB5/dataList/INProfilST/default_INProfilST |
+| All documents, ancienne vue sans filtre, remplacée le 2026-12-15 | `1428C838` / `C8E72E17` | aucune | https://safeplace.teepee.fr/#/category/1428C838/C8E72E17/dataList/INDocumentST/default_INDocumentST |
+
+Les deux saisies (Upload a document, Add a worker) sont dans « Saisies directes ».
 
 ## International · listes
 
@@ -199,9 +220,10 @@ Menu `1428C838`, celui que l'export nommait « Suivi ST ». Relevé par Bastou l
 | Subcontractor documents, registre des documents posés sur les profils ST | `18F7F9BA` / `323269CE` | en | https://safeplace.teepee.fr/#/category/18F7F9BA/323269CE/dataList/INDocumentST/default_INDocumentST |
 | Pre-induction quiz | `18F7F9BA` / `2B56635B` | en | https://safeplace.teepee.fr/#/category/18F7F9BA/2B56635B/dataList/SMOnlinePreInductionQuizTeepee/default_SMOnlinePreInductionQuiz |
 
-Relevés par Bastou le 2026-10-14. Le formulaire `INDocumentST` est aussi posé sur
-`st-en` sous un autre chemin, `1428C838` / `C8E72E17` (menu Suivi ST) : ce sont deux
-entrées de menu distinctes vers le même formulaire, pas un remplacement.
+Relevés par Bastou le 2026-10-14. Les formulaires `INDocumentST`, `SMObservationsHSE` et
+`SMOnlinePreInductionQuizTeepee` sont aussi posés sur `st-en`, par le menu External user
+(`1428C838`) qui les filtre par entreprise : ce sont des entrées de menu distinctes vers
+les mêmes formulaires, pas un remplacement.
 
 ## International · Logistique
 
@@ -213,7 +235,7 @@ Module logistique OSI (projets Garr et Johnstown North), menu TeePee « Logistic
 |---|---|---|---|
 | Logistics, menu complet | `2B2D892F` | en | https://safeplace.teepee.fr/#/category/2B2D892F |
 | Deliveries, LOG 20 · Trucks | `2B2D892F` / `566A63C2` | en | https://safeplace.teepee.fr/#/category/2B2D892F/566A63C2/dataList/LOG20Trucks/default_LOG20Trucks |
-| Pick-up permits, LOG 30 | `2B2D892F` / `E6ADD45E` | en, st-en | https://safeplace.teepee.fr/#/category/2B2D892F/E6ADD45E/dataList/LOG30PickUpPermits/default_LOG30PickUpPermits |
+| Pick-up permits, LOG 30. st-en passe par le menu External user depuis le 2026-12-15 | `2B2D892F` / `E6ADD45E` | en | https://safeplace.teepee.fr/#/category/2B2D892F/E6ADD45E/dataList/LOG30PickUpPermits/default_LOG30PickUpPermits |
 | Stock movements, LOG 50 | `2B2D892F` / `D9B327D1` | en | https://safeplace.teepee.fr/#/category/2B2D892F/D9B327D1/dataList/LOG50StockMovements/default_LOG50StockMovements |
 | Stock counts, LOG 51 | `2B2D892F` / `E520B196` | en | https://safeplace.teepee.fr/#/category/2B2D892F/E520B196/dataList/LOG51StockCounts/default_LOG51StockCounts |
 | Purchase orders, LOG 10 | `2B2D892F` / `1CEF1F7E` | en | https://safeplace.teepee.fr/#/category/2B2D892F/1CEF1F7E/dataList/LOG10PurchaseOrders/default_LOG10PurchaseOrders |
@@ -245,7 +267,7 @@ La page reprend aussi, depuis les sections existantes : Tous les projets et les 
 | Libellé | Identifiants | Pages | URL |
 |---|---|---|---|
 | Mon profil | `E6FE12CE` / `ED68D778` | index, rh, offre, achats | https://safeplace.teepee.fr/#/category/E6FE12CE/ED68D778/dataList/USER/FiltreLUtilisateurNeVoitQueSesTickets |
-| Support | `DC3605A6` / `AE9641CE` | index, rh, offre, achats, en, st-en, st, pepiniere | https://safeplace.teepee.fr/#/category/DC3605A6/AE9641CE/dataList/TicketsSupport/FiltreLUtilisateurVoirQueSesTickets |
+| Support | `DC3605A6` / `AE9641CE` | index, rh, offre, achats, en, st, pepiniere | https://safeplace.teepee.fr/#/category/DC3605A6/AE9641CE/dataList/TicketsSupport/FiltreLUtilisateurVoirQueSesTickets |
 | Administration / Annuaire | `FA584D40` / `DED3EB21` | aucune, retiré : ouvrable par le seul administrateur | https://safeplace.teepee.fr/#/category/FA584D40/DED3EB21/dataList/USER/default_USER |
 
 ## Historique des remplacements
@@ -257,6 +279,12 @@ La page reprend aussi, depuis les sections existantes : Tous les projets et les 
 | 2026-10-27 | Cartes projet passées sur les vues V3, sans `?context=` (index, offre, en, st) | `Projets/FRWEBV2/…?context=…`, `Projets/ENProjetWeb/…?context=…` | `Projets/FRWEBV3/…`, `Projets/ENWEBV3/…` |
 | 2026-11-01 | Demandes de fiches de contrôle rangées dans le menu CE (ce) | `2B051B24` / `57D6B28A`, vue `BEImpleMentationDesFichesDeControLeQualite` | `FFF3B773` / `BA54A806`, vue `default_BEImpleMentationDesFichesDeControLeQualite` |
 | 2026-10-27 | Raccourcis Pick Up Permit et Delivery de la page OSI remplacés par le bloc Logistique complet du nouveau module (en). Les sous-traitants OSI passent sur `st-en.html`, qui reçoit Pick-up permits | `C602A3FD` / `969BDBDF` `TESTGARRPICKUPPERMIT`, `C602A3FD` / `72956F51` `TESTGARRLIVRAISONS` | `2B2D892F` / `E6ADD45E` `LOG30PickUpPermits`, `2B2D892F` / `566A63C2` `LOG20Trucks` |
+| 2026-12-15 | Refonte de `st-en` : toutes ses listes passent par le menu External user et ses vues filtrées par entreprise | `1428C838` / `C3224BB5` `default_INProfilST`, `1428C838` / `C8E72E17` `default_INDocumentST`, `2B2D892F` / `E6ADD45E` `default_LOG30PickUpPermits`, `DDCDAF73` / `7ADDAB11` `ProjetsOSI` | `1428C838` / `C3224BB5` `FiltreSTMonEntreprise`, `1428C838` / `C8E72E17` `FiltreSTMonEntreprise`, `1428C838` / `D14D92A3` `FiltreSTMonEntreprise`, `1428C838` / `A8EE42A9` `ProjetsOSI` |
+
+Refonte du 2026-12-15 : sont aussi retirés de `st-en` le bouton d'en-tête vers le menu
+`1428C838` et l'accès rapide Support. Sont ajoutés Site inductions (`374BE063`),
+Induction quiz (`DE279977`) et HSE observations (`B9A4DEF7`), tous trois dans le menu
+External user.
 
 Détail du remplacement du 2026-09-21 :
 
@@ -336,10 +364,10 @@ relève, jamais ne se reconstruit.
 | rh | Autorisations d'embauche | https://safeplace.teepee.fr/#/viewData/02E2474B/EBEF9E36/RHAutorisationDEmbauche/RHAutorisationDEmbauche |
 | rh | Entreprises Omexom | https://safeplace.teepee.fr/#/viewData/02E2474B/092F1C43/EntrepriseOmexomRE/RHRecrutement |
 | accueil, offre, achats, ce | Plan d'action | https://safeplace.teepee.fr/#/viewData/0CBC7D3A/1A268114/PlanDActions/PlanDActions |
-| accueil, rh, offre, achats, en, st-en, st, pepiniere | Support | https://safeplace.teepee.fr/#/viewData/DC3605A6/AE9641CE/TicketsSupport/TicketsSupport |
+| accueil, rh, offre, achats, en, st, pepiniere | Support | https://safeplace.teepee.fr/#/viewData/DC3605A6/AE9641CE/TicketsSupport/TicketsSupport |
 | achats | Évaluation prestataire, boutons Saisir et « Copier le lien » | https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationDesPrestatairesSousTraitantsV2 |
-| st-en | Worker profiles, et le + de My profiles | https://safeplace.teepee.fr/#/viewData/1428C838/C3224BB5/INProfilST/INProfilST |
-| st-en | All documents, et le + de My documents | https://safeplace.teepee.fr/#/viewData/1428C838/C8E72E17/INDocumentST/INDocumentST |
+| st-en | Add a worker, bouton d'action principal | https://safeplace.teepee.fr/#/viewData/1428C838/C3224BB5/INProfilST/INProfilST |
+| st-en | Upload a document, bouton d'action principal | https://safeplace.teepee.fr/#/viewData/1428C838/C8E72E17/INDocumentST/INDocumentST |
 | en | Subcontractor documents | https://safeplace.teepee.fr/#/viewData/18F7F9BA/323269CE/INDocumentST/INDocumentST |
 | accueil, offre, achats, ce | Non-conformités | https://safeplace.teepee.fr/#/viewData/92F82BEE/E279156E/FicheDeNonConformite/FicheDeNonConformiteV3 |
 | ce | Suivi des plans, aussi bouton d'en-tête « Déposer un plan ». Deux échantillons identiques le 2026-11-01 | https://safeplace.teepee.fr/#/viewData/FFF3B773/7FD13DF2/CESuiviDesPlans/CESuiviDesPlans |
