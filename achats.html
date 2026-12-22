@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="omexom.css">
 <style>
 .offre-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
-.dash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
+.dash-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 24px; }
 .quick-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin-bottom: 24px; }
 @media (max-width: 1100px) {
   .quick-row { grid-template-columns: repeat(3,1fr); }
@@ -39,29 +39,38 @@
 
 <div class="body-wrap">
 
-  <div class="section-label">Formulaires achat</div>
+  <div class="section-label">Sous-traitants et fournisseurs</div>
   <div class="offre-grid">
     <div class="ocard c1">
       <a class="ocard-hit" target="_parent" href="https://safeplace.teepee.fr/#/category/67103350/B7DA7935/dataList/HA023/default_HA023" aria-label="Ouvrir Évaluation prestataire"></a>
       <div class="ocard-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4.5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-14a1 1 0 0 0-1-1h-2"/><rect x="8.5" y="2.8" width="7" height="3.4" rx="0.8"/><path d="M8.8 13.2l2.2 2.2 4.2-4.4"/></svg></div>
       <div class="ocard-t">Évaluation prestataire</div>
-      <div class="ocard-d">Évaluer un sous-traitant ou un fournisseur. Copiez le lien de saisie et envoyez-le au conducteur de travaux qui évalue : il arrive directement sur une fiche vierge</div>
+      <div class="ocard-d">Noter un sous-traitant ou un fournisseur de 1 à 4, puis sortir la fiche PDF avec son profil en radar. Copiez le lien pour le conducteur de travaux : il arrive sur une fiche vierge</div>
       <div class="ocard-actions">
         <span class="ocard-link">Ouvrir <span>→</span></span>
         <span class="ocard-btns">
-          <button type="button" class="ocard-saisir ocard-copier" data-copier="https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationDesPrestatairesSousTraitantsV2" aria-label="Copier le lien de saisie d'une évaluation prestataire">Copier le lien</button>
-          <a class="ocard-saisir" target="_parent" href="https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationDesPrestatairesSousTraitantsV2">Saisir</a>
+          <button type="button" class="ocard-saisir ocard-copier" data-copier="https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationV3Test" aria-label="Copier le lien de saisie d'une évaluation prestataire">Copier le lien</button>
+          <a class="ocard-saisir" target="_parent" href="https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationV3Test">Saisir</a>
         </span>
       </div>
     </div>
     <div class="ocard c3">
-      <a class="ocard-hit" target="_parent" href="https://safeplace.teepee.fr/#/category/67103350/321BF513/dataList/TEEPEE_Entreprise/default_TEEPEE_Entreprise" aria-label="Ouvrir Panel d'entreprise"></a>
+      <a class="ocard-hit" target="_parent" href="https://safeplace.teepee.fr/#/category/67103350/321BF513/dataList/TEEPEE_Entreprise/default_TEEPEE_Entreprise" aria-label="Ouvrir Panel d'entreprises"></a>
       <div class="ocard-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5V5.5h9.5v15"/><path d="M14.5 10.5H19v10"/><path d="M8 9h3M8 12.5h3M8 16h3M16.5 14h0.01M16.5 17.5h0.01"/><path d="M3 20.5h18"/></svg></div>
-      <div class="ocard-t">Panel d'entreprise</div>
-      <div class="ocard-d">Les fournisseurs et sous-traitants référencés</div>
+      <div class="ocard-t">Panel d'entreprises</div>
+      <div class="ocard-d">Une fiche par entreprise : évaluations, contacts et non-conformités, avec les commandes pour un fournisseur et les documents pour un sous-traitant</div>
       <div class="ocard-actions">
         <span class="ocard-link">Ouvrir <span>→</span></span>
-        <span class="ocard-saisir is-missing" title="Lien à relever dans TeePee">Saisir</span>
+        <a class="ocard-saisir" target="_parent" href="https://safeplace.teepee.fr/#/viewData/67103350/321BF513/TEEPEE_Entreprise/EntrepriseAchatsTest">Saisir</a>
+      </div>
+    </div>
+    <div class="ocard c4">
+      <a class="ocard-hit" target="_parent" href="https://safeplace.teepee.fr/#/category/67103350/64482975/dataList/TEEPEE_AffairesCodex/default_TEEPEE_AffairesCodex" aria-label="Ouvrir Affaires Codex"></a>
+      <div class="ocard-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a1 1 0 0 1 1-1h4.6l2 2.3h8.4a1 1 0 0 1 1 1v8.7a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M7.5 13h9M7.5 16h5.5"/></svg></div>
+      <div class="ocard-t">Affaires Codex</div>
+      <div class="ocard-d">Retrouver une affaire par son numéro ou sa désignation</div>
+      <div class="ocard-actions">
+        <span class="ocard-link">Ouvrir <span>→</span></span>
       </div>
     </div>
   </div>
@@ -74,8 +83,8 @@
         <div class="dcard-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div>
         <div class="dcard-eye">Power BI</div>
       </div>
-      <div class="dcard-t">CRM</div>
-      <div class="dcard-d">Pilotage commercial &amp; opportunités</div>
+      <div class="dcard-t">Panel d'entreprises et CRM</div>
+      <div class="dcard-d">Vue d'ensemble des entreprises et du suivi commercial</div>
       <div class="dcard-link">Ouvrir le tableau de bord <span>→</span></div>
     </a>
     <div class="dcard is-soon">
@@ -85,7 +94,7 @@
         <div class="dcard-eyes"><span class="dcard-new">Bientôt</span><span class="dcard-eye">Power BI</span></div>
       </div>
       <div class="dcard-t">Tableau de bord achats</div>
-      <div class="dcard-d">Le suivi des achats, en préparation</div>
+      <div class="dcard-d">Notes par bloc, comparaison des sous-traitants et des fournisseurs, en préparation</div>
     </div>
   </div>
 

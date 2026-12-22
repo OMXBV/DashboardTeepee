@@ -184,6 +184,7 @@ Menu `67103350`. Listes relevées par Bastou le 2026-10-02.
 |---|---|---|---|
 | Évaluation prestataire, formulaire `HA023` | `67103350` / `B7DA7935` | achats | https://safeplace.teepee.fr/#/category/67103350/B7DA7935/dataList/HA023/default_HA023 |
 | Panel d'entreprise | `67103350` / `321BF513` | achats | https://safeplace.teepee.fr/#/category/67103350/321BF513/dataList/TEEPEE_Entreprise/default_TEEPEE_Entreprise |
+| Affaires Codex, formulaire `TEEPEE_AffairesCodex` | `67103350` / `64482975` | achats | https://safeplace.teepee.fr/#/category/67103350/64482975/dataList/TEEPEE_AffairesCodex/default_TEEPEE_AffairesCodex |
 
 ## External user · sous-traitants
 
@@ -280,6 +281,7 @@ La page reprend aussi, depuis les sections existantes : Tous les projets et les 
 | 2026-11-01 | Demandes de fiches de contrôle rangées dans le menu CE (ce) | `2B051B24` / `57D6B28A`, vue `BEImpleMentationDesFichesDeControLeQualite` | `FFF3B773` / `BA54A806`, vue `default_BEImpleMentationDesFichesDeControLeQualite` |
 | 2026-10-27 | Raccourcis Pick Up Permit et Delivery de la page OSI remplacés par le bloc Logistique complet du nouveau module (en). Les sous-traitants OSI passent sur `st-en.html`, qui reçoit Pick-up permits | `C602A3FD` / `969BDBDF` `TESTGARRPICKUPPERMIT`, `C602A3FD` / `72956F51` `TESTGARRLIVRAISONS` | `2B2D892F` / `E6ADD45E` `LOG30PickUpPermits`, `2B2D892F` / `566A63C2` `LOG20Trucks` |
 | 2026-12-15 | Refonte de `st-en` : toutes ses listes passent par le menu External user et ses vues filtrées par entreprise | `1428C838` / `C3224BB5` `default_INProfilST`, `1428C838` / `C8E72E17` `default_INDocumentST`, `2B2D892F` / `E6ADD45E` `default_LOG30PickUpPermits`, `DDCDAF73` / `7ADDAB11` `ProjetsOSI` | `1428C838` / `C3224BB5` `FiltreSTMonEntreprise`, `1428C838` / `C8E72E17` `FiltreSTMonEntreprise`, `1428C838` / `D14D92A3` `FiltreSTMonEntreprise`, `1428C838` / `A8EE42A9` `ProjetsOSI` |
+| 2026-12-22 | Saisie Évaluation prestataire passée sur la nouvelle vue du formulaire, en production dans le menu HA (achats) | `HA023/HA0901EvaluationDesPrestatairesSousTraitantsV2` | `HA023/HA0901EvaluationV3Test` |
 
 Refonte du 2026-12-15 : sont aussi retirés de `st-en` le bouton d'en-tête vers le menu
 `1428C838` et l'accès rapide Support. Sont ajoutés Site inductions (`374BE063`),
@@ -312,11 +314,9 @@ Ce qu'il reste à obtenir, et pourquoi :
 | Saisies des raccourcis de la page OSI | Remplacés le 2026-10-27 par le bloc Logistique, qui a tous ses boutons +. Restent HSE Observations (`18F7F9BA` / `CC910484`, `SMObservationsHSE`), Minor Injury Report (`18F7F9BA` / `3D8F08DD`, `AccidentBeNin`) | à relever, demandé par Bastou |
 | Listes RH hors recrutement | menu `D92BB7C3`, aujourd'hui seul le menu racine est lié. L'export nomme les quatre entrées : demande d'ouverture de poste, parcours d'intégration, fiche d'évaluation Omexom RE, grille d'évaluation de formation | à fournir |
 | Page `st.html`, version française pour les sous-traitants ORES | les mêmes liens côté France, plus le menu IN `0CBC7D3A` à confirmer | plus tard |
-| Saisie de Panel d'entreprise, page `achats.html` | bouton Saisir de Panel d'entreprise (`67103350` / `321BF513`, `TEEPEE_Entreprise`) | à relever, le bouton reste grisé |
 | Second rapport Power BI de la page `achats.html` | carte « Tableau de bord achats », grisée en attendant. Nom et identifiant `homepage/view` à fournir | rapport pas encore créé |
 | Saisies du module Pépinière | boutons Saisir sur Suivi des jalons, Types de parcours et Types de jalons (`DF694CB5`), à relever deux fois chacun | à relever, les cartes n'ont pour l'instant que « Ouvrir » |
 | Menu racine Pépinière `DF694CB5` | lien de menu complet, non déduit de l'identifiant | à confirmer |
-| Tableau de bord `HA · Panel d'entreprise` | le rapport le plus largement accessible de tous, 31 rôles sur 33, affiché sur aucune page | à fournir |
 
 ## Formulaires publics
 
@@ -365,7 +365,8 @@ relève, jamais ne se reconstruit.
 | rh | Entreprises Omexom | https://safeplace.teepee.fr/#/viewData/02E2474B/092F1C43/EntrepriseOmexomRE/RHRecrutement |
 | accueil, offre, achats, ce | Plan d'action | https://safeplace.teepee.fr/#/viewData/0CBC7D3A/1A268114/PlanDActions/PlanDActions |
 | accueil, rh, offre, achats, en, st, pepiniere | Support | https://safeplace.teepee.fr/#/viewData/DC3605A6/AE9641CE/TicketsSupport/TicketsSupport |
-| achats | Évaluation prestataire, boutons Saisir et « Copier le lien » | https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationDesPrestatairesSousTraitantsV2 |
+| achats | Évaluation prestataire, boutons Saisir et « Copier le lien » | https://safeplace.teepee.fr/#/viewData/67103350/B7DA7935/HA023/HA0901EvaluationV3Test |
+| achats | Panel d'entreprises | https://safeplace.teepee.fr/#/viewData/67103350/321BF513/TEEPEE_Entreprise/EntrepriseAchatsTest |
 | st-en | Add a worker, bouton d'action principal | https://safeplace.teepee.fr/#/viewData/1428C838/C3224BB5/INProfilST/INProfilST |
 | st-en | Upload a document, bouton d'action principal | https://safeplace.teepee.fr/#/viewData/1428C838/C8E72E17/INDocumentST/INDocumentST |
 | en | Subcontractor documents | https://safeplace.teepee.fr/#/viewData/18F7F9BA/323269CE/INDocumentST/INDocumentST |
@@ -385,8 +386,14 @@ creuse un trou : Bastou a tranché, les boutons restent sur l'accueil.
 Évaluation prestataire a été relevée par Bastou le 2026-10-08, en un seul échantillon,
 avec un `?context=` retiré comme pour les autres. Le même lien sert au bouton Saisir et
 au bouton « Copier le lien », que les acheteurs envoient au conducteur de travaux qui
-évalue : la vue `HA0901EvaluationDesPrestatairesSousTraitantsV2` est une vue nommée,
-pas un brouillon.
+évalue : depuis le 2026-12-22, la vue est
+`HA0901EvaluationV3Test`, celle du menu HA. Son identifiant contient « Test » car TeePee ne
+renomme pas les identifiants, c'est bien la vue de production. Même chose pour
+`EntrepriseAchatsTest`, la vue Achats de la fiche entreprise, relevée le 2026-12-22 avec le
+bouton Saisir du panel.
+
+Le rapport Power BI `D35E43C6` est celui que TeePee nomme « HA · Panel d'entreprise ». Il
+s'appelle « CRM » sur la page offre et « Panel d'entreprises et CRM » sur la page achats.
 
 Relevé mais **non posé** :
 
