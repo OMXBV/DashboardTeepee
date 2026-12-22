@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Codex import · Logistics · Omexom</title>
+<link rel="stylesheet" href="omexom.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* Import des commandes Codex (OSI, logistique). Public : bureau (achats, logistique).
+   Composants imp-* propres a cette page ; s'ils servent ailleurs, ils remontent dans omexom.css.
+   Polices, couleurs, cartes, boutons et pastilles viennent d'omexom.css. */
+.imp-steps { display: grid; gap: 14px; }
+.imp-step .ocard-t { display: flex; align-items: center; gap: 12px; }
+.imp-step.is-locked { opacity: 0.5; }
+.imp-step.is-locked .imp-drop { pointer-events: none; }
+.imp-num {
+  width: 30px; height: 30px; flex: none; border-radius: 3px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: var(--blue); background: rgba(0,113,206,0.09);
+}
+.imp-step.is-done { border-top-color: var(--ok); }
+.imp-step.is-done .imp-num { color: var(--ok); background: rgba(46,125,50,0.10); }
+.imp-drops { display: grid; gap: 10px; }
+.imp-drop {
+  border: 1px dashed #9FB4CC; border-radius: 3px; background: var(--bg);
+  padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.imp-drop:hover, .imp-drop.is-over { border-color: var(--blue); background: rgba(0,113,206,0.05); }
+.imp-drop.is-loaded { border-style: solid; border-color: var(--ok); background: rgba(46,125,50,0.05); }
+.imp-drop-t { font-size: 13px; font-weight: 700; color: var(--text); }
+.imp-drop-d { font-size: 11px; color: var(--mid); margin-top: 1px; }
+.imp-kpis { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; margin-top: 14px; }
+.imp-kpi { background: var(--white); padding: 12px 14px; }
+.imp-kpi b { display: block; font-size: 22px; font-weight: 900; color: var(--deep); line-height: 1.1; }
+.imp-kpi span { display: block; font-size: 11px; color: var(--mid); margin-top: 3px; }
+.imp-kpi.ok b { color: var(--ok); } .imp-kpi.warn b { color: var(--warn); } .imp-kpi.ko b { color: var(--ko); }
+.imp-note { font-size: 12px; line-height: 1.5; padding: 10px 12px; border-radius: 3px; margin-top: 12px; border-left: 3px solid; }
+.imp-note.ko { color: var(--ko); background: rgba(198,40,40,0.06); border-color: var(--ko); }
+.imp-note.ok { color: var(--ok); background: rgba(46,125,50,0.07); border-color: var(--ok); }
+.imp-note.warn { color: #7A4C00; background: rgba(255,185,29,0.14); border-color: var(--yellow); }
+.imp-table-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 3px; margin-top: 12px; }
+.imp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.imp-table th { position: sticky; top: 0; background: var(--white); color: var(--mid); text-align: left; font-size: 10px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+.imp-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+.imp-table tr.is-ko td { background: rgba(198,40,40,0.04); }
+.imp-table tr.is-warn td { background: rgba(255,185,29,0.08); }
+.imp-table select, .imp-table input { font-family: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 3px; background: var(--white); color: var(--text); max-width: 100%; }
+.imp-pill { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px 3px 7px; clip-path: polygon(0 0,88% 0,100% 100%,12% 100%); }
+.imp-pill.ok { color: #fff; background: var(--ok); } .imp-pill.ko { color: #fff; background: var(--ko); }
+.imp-pill.warn { color: var(--deep); background: var(--yellow); } .imp-pill.mid { color: #fff; background: var(--mid); }
+.imp-how { margin: 12px 0 0 18px; font-size: 12px; color: var(--mid); line-height: 1.6; }
+.imp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.imp-btn { border: 0; cursor: pointer; }
+.imp-btn::before { -webkit-mask-image: var(--dl); mask-image: var(--dl); }
+.imp-btn:disabled { background: #AEBBC8; cursor: not-allowed; transform: none; }
+.imp-sec { background: var(--white); color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.imp-sec::before { display: none; }
+.imp-sec:hover { background: rgba(0,113,206,0.08); color: var(--deep); }
+:root { --dl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E"); }
+.imp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) {
+  .imp-drops.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .imp-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img class="site-logo" src="img/omexom-logo.png" alt="Omexom" width="212" height="38">
+  <div class="site-id">
+    <div class="site-eyebrow">Omexom International · Logistics</div>
+    <div class="site-title">Import purchase orders from Codex</div>
+  </div>
+  <a class="site-cta" target="_parent" href="https://safeplace.teepee.fr/#/category/2B2D892F/1CEF1F7E/dataList/LOG10PurchaseOrders/default_LOG10PurchaseOrders">Open purchase orders</a>
+</header>
+
+<div class="body-wrap">
+
+  <div class="section-label">How it works</div>
+  <div class="legend imp-legend" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:26px">
+    <div class="legend-item"><div class="legend-ico lg-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.3 3.6V9H19"/><path d="M8.5 13h7M8.5 16.5h7"/></svg></div><div><b>Drop the Codex export</b><span>ZMM14 filtered on the project. Material orders only.</span></div></div>
+    <div class="legend-item"><div class="legend-ico lg-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 15.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3.5"/></svg></div><div><b>Get the import files</b><span>Ready for TeePee, nothing leaves this browser.</span></div></div>
+    <div class="legend-item"><div class="legend-ico lg-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 14.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4.5"/></svg></div><div><b>Import in TeePee</b><span>Data, then Import data, on the list.</span></div></div>
+    <div class="legend-item"><div class="legend-ico lg-ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></div><div><b>Check</b><span>Compare the expected counts with the lists.</span></div></div>
+  </div>
+
+  <div class="section-label">Steps</div>
+  <div class="imp-steps">
+
+    <section class="ocard c1 imp-step" id="s0">
+      <div class="ocard-t"><span class="imp-num">1</span>Codex export</div>
+      <div class="ocard-d">Codex, transaction ZMM14, filtered on the project. Only material orders (type ZSTD) are kept. Freight lines are dropped.</div>
+      <div class="imp-drops"><div class="imp-drop" id="d0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.3 3.6V9H19"/><path d="M8.5 13h7M8.5 16.5h7"/></svg><div><div class="imp-drop-t">Drop the ZMM14 file</div><div class="imp-drop-d">or click to browse</div></div></div></div>
+      <div id="o0"></div>
+    </section>
+
+    <section class="ocard c2 imp-step is-locked" id="s1">
+      <div class="ocard-t"><span class="imp-num">2</span>Purchase orders · LOG 10</div>
+      <div class="ocard-d">On each list in TeePee: Data (Données), then Export the template (Exporter le template). Drop both files. The LOG 11 template tells which orders already exist.</div>
+      <div class="imp-drops two">
+        <div class="imp-drop" id="d1a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.3 3.6V9H19"/><path d="M8.5 13h7M8.5 16.5h7"/></svg><div><div class="imp-drop-t">LOG 10 template</div><div class="imp-drop-d">LOG10PurchaseOrders_templateExport.xlsx</div></div></div>
+        <div class="imp-drop" id="d1b"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.3 3.6V9H19"/><path d="M8.5 13h7M8.5 16.5h7"/></svg><div><div class="imp-drop-t">LOG 11 template</div><div class="imp-drop-d">LOG11POLines_templateExport.xlsx</div></div></div>
+      </div>
+      <div id="o1"></div>
+    </section>
+
+    <section class="ocard c3 imp-step is-locked" id="s2">
+      <div class="ocard-t"><span class="imp-num">3</span>Order lines · LOG 11</div>
+      <div class="ocard-d">Once the orders are imported, export the LOG 11 template again: it now lists the new orders. Link each Codex text to a TeePee item once, the page remembers it.</div>
+      <div class="imp-drops"><div class="imp-drop" id="d2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.3 3.6V9H19"/><path d="M8.5 13h7M8.5 16.5h7"/></svg><div><div class="imp-drop-t">Fresh LOG 11 template</div><div class="imp-drop-d">exported after step 2</div></div></div></div>
+      <div id="o2"></div>
+    </section>
+
+    <section class="ocard c4 imp-step is-locked" id="s3">
+      <div class="ocard-t"><span class="imp-num">4</span>Check in TeePee</div>
+      <div class="ocard-d">This page cannot read TeePee. Open the lists and compare with the expected counts.</div>
+      <div id="o3"></div>
+    </section>
+
+  </div>
+</div>
+
+<footer class="site-footer"><div class="footer-inner"><span class="footer-note">Omexom International · Logistics · key = order number + poste, no prices imported</span></div></footer>
+
+<script>
+// ---------- config ----------
+const TEEPEE = 'https://safeplace.teepee.fr/#/category/2B2D892F/';
+const LINKS = {
+  LOG10: TEEPEE + '1CEF1F7E/dataList/LOG10PurchaseOrders/default_LOG10PurchaseOrders',
+  LOG11: TEEPEE + '92536BC8/dataList/LOG11POLines/default_LOG11POLines'
+};
+const EXCLUDE = /^(transport|freight charges|frais de port|delivery)\b/i;
+const STORE = 'codexItemMap.v1';
+// starting map: Codex text pattern -> [ItemRef, factor]
+const SEED = [
+  ['Noir 1X6', 'CAB-DC-6-N', 1], ['Rouge 1X6', 'CAB-DC-6-R', 1],
+  ['Noir 1X10', 'CAB-DC-10-N', 1], ['Rouge 1X10', 'CAB-DC-10-R', 1],
+  ['TPC 450N ROUGE', 'DUCT-63-RED', 50], ['PE 450N VERTE', 'DUCT-63-GRE', 50],
+  ['MANCHON TPC 63', 'DUCT-63-SLEEV', 1], ['ICTA3422 NOIRE', 'DUCT-40-BLK', 50],
+  ['Mât CCTV', 'MASTS-CCTV-5m', 1]
+];
+
+// ---------- state ----------
+const S = {codex:null, t10:null, t11:null, t11b:null, newPOs:[], counts:{}};
+let MAP = {};
+try { MAP = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e) { MAP = {}; }
+const saveMap = () => { try { localStorage.setItem(STORE, JSON.stringify(MAP)); } catch(e) {} };
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+const isDate = d => Object.prototype.toString.call(d) === '[object Date]' && !isNaN(d);
+const toSerial = d => { if (!isDate(d)) return ''; return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899,11,30)) / 864e5); };
+const fmt = d => isDate(d) ? d.toLocaleDateString('en-GB') : '';
+const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+
+function wireDrop(el, cb) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.xls'; inp.style.display = 'none';
+  el.appendChild(inp);
+  el.onclick = () => inp.click();
+  inp.onchange = () => inp.files[0] && cb(inp.files[0], el);
+  el.ondragover = e => { e.preventDefault(); el.classList.add('is-over'); };
+  el.ondragleave = () => el.classList.remove('is-over');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('is-over'); e.dataTransfer.files[0] && cb(e.dataTransfer.files[0], el); };
+}
+const okDrop = (el, name) => { el.classList.add('is-loaded'); el.querySelector('.imp-drop-t').textContent = name; el.querySelector('.imp-drop-d').textContent = 'Loaded'; };
+const badDrop = (el, msg) => { el.classList.remove('is-loaded'); el.querySelector('.imp-drop-d').innerHTML = '<span class="imp-pill ko">' + esc(msg) + '</span>'; };
+
+// ---------- read Codex ZMM14 ----------
+async function readCodex(file, el) {
+  const wb = XLSX.read(await file.arrayBuffer(), {cellDates:true});
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:''});
+  const need = ["Document d'achat", 'Poste', 'Type de document', 'Quantité commandée', 'Unité de qté base'];
+  const miss = need.filter(c => !(c in (rows[0] || {})));
+  if (miss.length) { $('o0').innerHTML = '<div class="imp-note ko">Not a ZMM14 export: missing columns ' + esc(miss.join(', ')) + '.</div>'; return; }
+  okDrop(el, file.name); $('s0').classList.add('is-done');
+  const all = rows.filter(r => String(r["Document d'achat"]).trim());
+  const mat = all.filter(r => String(r['Type de document']).trim() === 'ZSTD');
+  const lines = [], dropped = [];
+  for (const r of mat) {
+    const text = String(r['Texte de commande'] || r['Texte Poste'] || r['Désignation article'] || '').trim();
+    const L = {
+      po: String(r["Document d'achat"]).trim(), poste: parseInt(String(r['Poste']).trim(), 10),
+      supplier: String(r['Nom Fournisseur']).trim(), orderDate: r['Date document'],
+      buyer: String(r['Désignat.grpe achet.'] || '').trim(), requester: String(r['Demandeur'] || '').trim(),
+      type: 'ZSTD', projectCode: String(r['Affaire'] || '').trim(), projectName: String(r['Désignation Affaire'] || '').trim(),
+      incoterms: String(r['Incoterms'] || '').trim(), text,
+      itemText: String(r['Texte de commande'] ? (r['Texte Poste'] || '') : '').trim(),
+      qty: num(r['Quantité commandée']), unit: String(r['Unité de qté base'] || '').trim(),
+      delivery: r['Date livraison'], family: String(r["Désignation Famille d'achat"] || '').trim(),
+      lastChange: r['Date de dernière modification du poste']
+    };
+    (EXCLUDE.test(text) ? dropped : lines).push(L);
+  }
+  const pos = [...new Set(lines.map(l => l.po))];
+  S.codex = {lines, dropped, pos, other: all.length - mat.length};
+  $('o0').innerHTML =
+    '<div class="imp-kpis">' +
+    k(pos.length, 'material orders') + k(lines.length, 'order lines (postes)') +
+    k(S.codex.other, 'service lines ignored', 'warn') + k(dropped.length, 'freight lines dropped', 'warn') +
+    '</div>';
+  unlock('s1');
+}
+const k = (v, l, c='') => '<div class="imp-kpi ' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>';
+const unlock = id => $(id).classList.remove('is-locked');
+
+// ---------- TeePee template (read) ----------
+async function readTemplate(file) {
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf);
+  const main = wb.SheetNames[0];
+  const head = XLSX.utils.sheet_to_json(wb.Sheets[main], {header:1})[0] || [];
+  const cols = head.map(h => { const m = String(h).match(/\(([^()]+)\)\s*(Yes)?\s*$/); return m ? m[1] : ''; });
+  // TEEPEE_LIST: pairs of columns "<Title (key)>" and "<Title (key)>_ID"
+  const lists = {};
+  const L = wb.Sheets['TEEPEE_LIST'] ? XLSX.utils.sheet_to_json(wb.Sheets['TEEPEE_LIST'], {header:1, defval:''}) : [];
+  if (L.length) {
+    for (let c = 0; c < L[0].length; c += 2) {
+      const m = String(L[0][c]).match(/\(([^()]+)\)/); if (!m) continue;
+      lists[m[1]] = L.slice(1).filter(r => r[c] !== '').map(r => String(r[c]));
+    }
+  }
+  return {buf, main, cols, lists, form: main};
+}
+
+// ---------- TeePee template (write): fill rows, keep the 3 sheets ----------
+async function fillTemplate(t, rows) {
+  const zip = await JSZip.loadAsync(t.buf);
+  const sheetPath = 'xl/worksheets/sheet1.xml';
+  let sheet = await zip.file(sheetPath).async('string');
+  const hasSst = !!zip.file('xl/sharedStrings.xml');
+  let sst = hasSst ? await zip.file('xl/sharedStrings.xml').async('string') : '';
+  const existing = (sst.match(/<si[ >]/g) || []).length;
+  const xmlEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const added = []; const idx = new Map();
+  const sIndex = s => { if (idx.has(s)) return idx.get(s); const i = existing + added.length; added.push(s); idx.set(s, i); return i; };
+  const colL = n => { let s = ''; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  let out = '';
+  rows.forEach((r, i) => {
+    const rn = i + 2; let cells = '';
+    t.cols.forEach((key, c) => {
+      if (!key || !(key in r)) return; const v = r[key]; if (v === '' || v == null) return;
+      const ref = colL(c) + rn;
+      cells += typeof v === 'number' ? '<c r="' + ref + '"><v>' + v + '</v></c>' : hasSst ? '<c r="' + ref + '" t="s"><v>' + sIndex(String(v)) + '</v></c>' : '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>';
+    });
+    out += '<row r="' + rn + '">' + cells + '</row>';
+  });
+  sheet = sheet.replace(/(<row r="1"[\s\S]*?<\/row>)/, '$1' + out);
+  sheet = sheet.replace(/<dimension ref="[^"]*"\/>/, '<dimension ref="A1:' + colL(t.cols.length - 1) + (rows.length + 1) + '"/>');
+  if (hasSst && added.length) {
+    sst = sst.replace('</sst>', added.map(s => '<si><t xml:space="preserve">' + xmlEsc(s) + '</t></si>').join('') + '</sst>');
+    const total = existing + added.length;
+    sst = sst.replace(/uniqueCount="\d+"/, 'uniqueCount="' + total + '"').replace(/ count="\d+"/, ' count="' + total + '"');
+    zip.file('xl/sharedStrings.xml', sst);
+  }
+  zip.file(sheetPath, sheet);
+  return zip.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+// ---------- matching ----------
+const findIn = (list, value) => { const n = norm(value); const exact = (list || []).find(x => norm(x) === n); if (exact) return exact; const starts = (list || []).filter(x => norm(x).length >= 3 && n.startsWith(norm(x) + ' ')); return starts.length === 1 ? starts[0] : ''; };
+function matchProject(list, name) {
+  const want = norm(name.replace(/^[A-Z]{2}\s*-\s*/i, ''));
+  return (list || []).find(x => norm(x) === want) || (list || []).find(x => want && norm(x).includes(want)) || '';
+}
+function matchUser(list, name) {
+  const w = norm(name).split(' ').filter(Boolean).sort().join(' ');
+  return (list || []).find(x => norm(x).split(' ').filter(Boolean).sort().join(' ') === w) || '';
+}
+function itemFor(text, items) {
+  if (MAP[text]) return MAP[text];
+  const seed = SEED.find(([p]) => text.toUpperCase().includes(p.toUpperCase()));
+  if (seed) { const lbl = (items || []).find(x => x.split(' - ')[0].trim() === seed[1]); if (lbl) return {item: lbl, factor: seed[2]}; }
+  return null;
+}
+
+// ---------- step 2: orders ----------
+async function onT10(file, el) { S.t10 = await readTemplate(file); if (!S.t10.cols.includes('PONumber')) { badDrop(el, 'not a LOG 10 template'); S.t10 = null; return; } okDrop(el, file.name); buildOrders(); }
+async function onT11(file, el) { const t = await readTemplate(file); if (!t.cols.includes('Poste')) { badDrop(el, 'not a LOG 11 template'); return; } S.t11 = t; okDrop(el, file.name); buildOrders(); }
+
+function buildOrders() {
+  if (!S.codex || !S.t10 || !S.t11) return;
+  const existing = new Set((S.t11.lists['r_LOG11POLinesPurchaseOrder_1'] || []).map(s => s.trim()));
+  const L = S.t10.lists;
+  const rows = [], table = [];
+  for (const po of S.codex.pos) {
+    const l = S.codex.lines.find(x => x.po === po);
+    const project = matchProject(L['r_LOG10PurchaseOrdersProject_1'], l.projectName);
+    const supplier = findIn(L['r_LOG10PurchaseOrdersSupplier_1'], l.supplier);
+    const buyer = matchUser(L['r_LOG10PurchaseOrdersBuyer_1'], l.buyer);
+    let status = 'new';
+    if (existing.has(po)) status = 'exists'; else if (!supplier || !project) status = 'blocked';
+    table.push({po, l, project, supplier, buyer, status});
+    if (status === 'new') rows.push({
+      PONumber: po, r_LOG10PurchaseOrdersProject_1: project, r_LOG10PurchaseOrdersSupplier_1: supplier,
+      Status: 'Ordered', r_LOG10PurchaseOrdersBuyer_1: buyer, OrderDate: toSerial(l.orderDate),
+      CodexOrderType: l.type, CodexBuyer: l.buyer, CodexRequester: l.requester, CodexProjectCode: l.projectCode, Incoterms: l.incoterms
+    });
+  }
+  S.newPOs = rows.map(r => r.PONumber);
+  try { localStorage.setItem('codexNewPOs', JSON.stringify(S.newPOs)); } catch(e) {}
+  const blocked = table.filter(t => t.status === 'blocked');
+  const missingSup = [...new Set(blocked.filter(t => !t.supplier).map(t => t.l.supplier))];
+  S.counts.orders = rows.length;
+  $('o1').innerHTML =
+    '<div class="imp-kpis">' + k(rows.length, 'new orders to import', 'ok') + k(table.filter(t => t.status === 'exists').length, 'already in TeePee') + k(blocked.length, 'blocked', blocked.length ? 'ko' : '') + k(S.codex.lines.filter(l => S.newPOs.includes(l.po)).length, 'lines in the new orders') + '</div>' +
+    (missingSup.length ? '<div class="imp-note ko"><b>Suppliers missing in TeePee</b> (create them in Entreprise with this exact name, then drop the templates again): ' + missingSup.map(esc).join(', ') + '</div>' : '') +
+    '<div class="imp-table-wrap"><table class="imp-table"><tr><th>Order</th><th>Supplier (Codex)</th><th>Supplier (TeePee)</th><th>Project</th><th>Buyer</th><th>Date</th><th>Status</th></tr>' +
+    table.map(t => '<tr class="' + (t.status === 'blocked' ? 'is-ko' : '') + '"><td>' + esc(t.po) + '</td><td>' + esc(t.l.supplier) + '</td><td>' + (esc(t.supplier) || '<span class="imp-pill ko">not found</span>') + '</td><td>' + (esc(t.project) || '<span class="imp-pill ko">not found</span>') + '</td><td>' + (esc(t.buyer) || '<span class="imp-pill warn">Codex only</span>') + '</td><td>' + fmt(t.l.orderDate) + '</td><td>' + ({new:'<span class="imp-pill ok">new</span>', exists:'<span class="imp-pill mid">exists</span>', blocked:'<span class="imp-pill ko">blocked</span>'})[t.status] + '</td></tr>').join('') +
+    '</table></div>' +
+    '<div class="imp-actions"><button class="ocard-saisir imp-btn" id="b1" ' + (rows.length ? '' : 'disabled') + '>Download 1 - orders (' + rows.length + ')</button>' +
+    '<a class="ocard-saisir imp-sec" href="' + LINKS.LOG10 + '" target="_parent">Open LOG 10 in TeePee</a></div>' +
+    '<ol class="imp-how"><li>Download the file.</li><li>Open LOG 10, then <b>Data (Données) &gt; Import data (Importer des données)</b>, choose the file, <b>Save (Enregistrer)</b>.</li><li>Go to step 3.</li></ol>';
+  if (rows.length) $('b1').onclick = async () => { download(await fillTemplate(S.t10, rows), '1 - LOG10 orders import.xlsx'); $('s1').classList.add('is-done'); unlock('s2'); };
+  if (!rows.length) unlock('s2');
+}
+
+// ---------- step 3: order lines ----------
+async function onT11b(file, el) { const t = await readTemplate(file); if (!t.cols.includes('Poste')) { badDrop(el, 'not a LOG 11 template'); return; } S.t11b = t; okDrop(el, file.name); buildLines(); }
+
+function buildLines() {
+  if (!S.codex || !S.t11b) return;
+  let wanted = S.newPOs;
+  if (!wanted.length) { try { wanted = JSON.parse(localStorage.getItem('codexNewPOs') || '[]'); } catch(e) {} }
+  const poList = S.t11b.lists['r_LOG11POLinesPurchaseOrder_1'] || [];
+  const items = S.t11b.lists['r_LOG11POLinesItem_1'] || [];
+  const lines = S.codex.lines.filter(l => wanted.includes(l.po));
+  const texts = [...new Set(lines.map(l => l.text))];
+  const notInTeePee = wanted.filter(po => !poList.some(p => p.trim() === po));
+  const itemOpts = items.slice().sort();
+  const rowsHtml = texts.map((t, i) => {
+    const m = itemFor(t, items); const sample = lines.find(l => l.text === t);
+    return '<tr class="' + (m ? '' : 'is-warn') + '"><td>' + esc(t) + '</td><td>' + esc(sample.unit) + '</td><td>' + lines.filter(l => l.text === t).length + '</td>' +
+      '<td><select data-i="' + i + '" class="mapI"><option value="">(no item, line kept without item)</option>' + itemOpts.map(o => '<option' + (m && m.item === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></td>' +
+      '<td><input type="number" min="0" step="any" class="mapF" data-i="' + i + '" value="' + (m ? m.factor : 1) + '" style="width:70px"></td></tr>';
+  }).join('');
+  $('o2').innerHTML =
+    (notInTeePee.length ? '<div class="imp-note ko">These orders are not in this template yet: ' + notInTeePee.map(esc).join(', ') + '. Import step 2 first, then export the LOG 11 template again.</div>' : '') +
+    '<p class="ocard-d" style="margin:14px 0 0"><b>Item links</b>: one row per Codex text. Factor = TeePee unit per Codex unit (e.g. a 50 m coil = 50). Saved in this browser for the next imports.</p>' +
+    '<div class="imp-table-wrap"><table class="imp-table"><tr><th>Codex text</th><th>Unit</th><th>Lines</th><th>TeePee item</th><th>Factor</th></tr>' + rowsHtml + '</table></div>' +
+    '<div class="imp-actions"><button class="ocard-saisir imp-btn" id="b2">Download 2 - order lines</button><a class="ocard-saisir imp-sec" href="' + LINKS.LOG11 + '" target="_parent">Open LOG 11 in TeePee</a></div>' +
+    '<div id="o2b"></div>';
+  const readMap = () => {
+    document.querySelectorAll('.mapI').forEach(s => { const t = texts[+s.dataset.i]; const f = num(document.querySelector('.mapF[data-i="' + s.dataset.i + '"]').value) || 1; if (s.value) MAP[t] = {item: s.value, factor: f}; else delete MAP[t]; });
+    saveMap();
+  };
+  $('b2').onclick = async () => {
+    readMap();
+    const rows = lines.filter(l => poList.some(p => p.trim() === l.po)).map(l => {
+      const m = MAP[l.text];
+      return {
+        r_LOG11POLinesPurchaseOrder_1: poList.find(p => p.trim() === l.po), Poste: l.poste,
+        r_LOG11POLinesItem_1: m ? m.item : '', CodexDescription: l.text,
+        QtyOrdered: Math.round(l.qty * (m ? m.factor : 1) * 1000) / 1000, CodexUnit: l.unit,
+        DeliveryDate: toSerial(l.delivery), PurchaseFamily: l.family, CodexItemText: l.itemText, CodexLastChange: toSerial(l.lastChange)
+      };
+    });
+    S.counts.lines = rows.length;
+    download(await fillTemplate(S.t11b, rows), '2 - LOG11 order lines import.xlsx');
+    $('o2b').innerHTML = '<div class="imp-note ok">' + rows.length + ' lines ready (' + rows.filter(r => !r.r_LOG11POLinesItem_1).length + ' without item). Import them in LOG 11 the same way.</div>';
+    $('s2').classList.add('is-done'); unlock('s3'); buildCheck();
+  };
+}
+
+// ---------- step 4: check ----------
+function buildCheck() {
+  $('o3').innerHTML = '<div class="imp-kpis">' + k(S.counts.orders ?? '-', 'new orders expected in LOG 10') + k(S.counts.lines ?? '-', 'new lines expected in LOG 11') + '</div>' +
+    '<div class="imp-actions"><a class="ocard-saisir imp-sec" href="' + LINKS.LOG10 + '" target="_parent">Open LOG 10</a><a class="ocard-saisir imp-sec" href="' + LINKS.LOG11 + '" target="_parent">Open LOG 11</a></div>' +
+    '<p class="ocard-d" style="margin:12px 0 0">Open one imported order: the header shows the supplier and the progress bar, the table lists the postes.</p>';
+}
+
+wireDrop($('d0'), readCodex);
+wireDrop($('d1a'), onT10);
+wireDrop($('d1b'), onT11);
+wireDrop($('d2'), onT11b);
+</script>
+</body>
+</html>

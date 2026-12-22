@@ -18,6 +18,7 @@ TeePee via son URL de publication GitHub Pages.
 | `base-vie.html` | Calculateur base vie · Omexom RE Solar, dimensionne la base vie d'un chantier selon SM 08.5 et SM 15_A. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/base-vie.html |
 | `st-en.html` | Subcontractor space · Omexom, home page des sous-traitants OSI, en quatre langues (EN, FR, BG, PT), pensée pour le téléphone | https://omxbv.github.io/DashboardTeepee/st-en.html |
 | `st.html` | Version française, base de la future home page des sous-traitants ORES. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/st.html |
+| `import-codex.html` | Codex import · Logistics, page de bureau OSI : l'export Codex ZMM14 devient les fichiers d'import TeePee des commandes (LOG 10) et de leurs postes (LOG 11). Tout se passe dans le navigateur. Pas encore branchée dans TeePee | https://omxbv.github.io/DashboardTeepee/import-codex.html |
 
 ## Organisation du dépôt
 

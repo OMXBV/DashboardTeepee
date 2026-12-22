@@ -238,11 +238,11 @@ Module logistique OSI (projets Garr et Johnstown North), menu TeePee « Logistic
 | Pick-up permits, LOG 30. st-en passe par le menu External user depuis le 2026-12-15 | `2B2D892F` / `E6ADD45E` | en | https://safeplace.teepee.fr/#/category/2B2D892F/E6ADD45E/dataList/LOG30PickUpPermits/default_LOG30PickUpPermits |
 | Stock movements, LOG 50 | `2B2D892F` / `D9B327D1` | en | https://safeplace.teepee.fr/#/category/2B2D892F/D9B327D1/dataList/LOG50StockMovements/default_LOG50StockMovements |
 | Stock counts, LOG 51 | `2B2D892F` / `E520B196` | en | https://safeplace.teepee.fr/#/category/2B2D892F/E520B196/dataList/LOG51StockCounts/default_LOG51StockCounts |
-| Purchase orders, LOG 10 | `2B2D892F` / `1CEF1F7E` | en | https://safeplace.teepee.fr/#/category/2B2D892F/1CEF1F7E/dataList/LOG10PurchaseOrders/default_LOG10PurchaseOrders |
+| Purchase orders, LOG 10 | `2B2D892F` / `1CEF1F7E` | en, import-codex | https://safeplace.teepee.fr/#/category/2B2D892F/1CEF1F7E/dataList/LOG10PurchaseOrders/default_LOG10PurchaseOrders |
 | Invoices, LOG 40 | `2B2D892F` / `996112DA` | en | https://safeplace.teepee.fr/#/category/2B2D892F/996112DA/dataList/LOG40Invoices/default_LOG40Invoices |
 | Items, LOG 01 | `2B2D892F` / `767883C2` | en | https://safeplace.teepee.fr/#/category/2B2D892F/767883C2/dataList/LOG01Items/default_LOG01Items |
 | Site areas, CE · Lieux projet | `2B2D892F` / `B13B17EA` | en | https://safeplace.teepee.fr/#/category/2B2D892F/B13B17EA/dataList/CELieuxProjet/default_CELieuxProjet |
-| PO lines, LOG 11, pas de carte (saisies dans la commande) | `2B2D892F` / `92536BC8` | aucune | https://safeplace.teepee.fr/#/category/2B2D892F/92536BC8/dataList/LOG11POLines/default_LOG11POLines |
+| PO lines, LOG 11, pas de carte (saisies dans la commande). Bouton de `import-codex` | `2B2D892F` / `92536BC8` | import-codex | https://safeplace.teepee.fr/#/category/2B2D892F/92536BC8/dataList/LOG11POLines/default_LOG11POLines |
 | Truck lines, LOG 21, pas de carte (saisies dans le camion) | `2B2D892F` / `F6E45837` | aucune | https://safeplace.teepee.fr/#/category/2B2D892F/F6E45837/dataList/LOG21TruckLines/default_LOG21TruckLines |
 | Pick-up lines, LOG 31, pas de carte (saisies dans le permis) | `2B2D892F` / `B357F508` | aucune | https://safeplace.teepee.fr/#/category/2B2D892F/B357F508/dataList/LOG31PickUpLines/default_LOG31PickUpLines |
 | Invoice lines, LOG 41, pas de carte (saisies dans la facture) | `2B2D892F` / `7909480E` | aucune | https://safeplace.teepee.fr/#/category/2B2D892F/7909480E/dataList/LOG41InvoiceLines/default_LOG41InvoiceLines |
